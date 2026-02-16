@@ -64,17 +64,21 @@ mod tests {
 
     #[test]
     fn test_parse_cargo_llm_test_with_args() {
-        let (cmd, extra) =
-            resolve_command(&args(&["cargo-llm", "llm", "test", "--", "--test-threads=1"]))
-                .unwrap();
+        let (cmd, extra) = resolve_command(&args(&[
+            "cargo-llm",
+            "llm",
+            "test",
+            "--",
+            "--test-threads=1",
+        ]))
+        .unwrap();
         assert_eq!(cmd, "test");
         assert_eq!(extra, vec!["--", "--test-threads=1"]);
     }
 
     #[test]
     fn test_parse_direct_invocation() {
-        let (cmd, extra) =
-            resolve_command(&args(&["cargo-llm", "check", "--release"])).unwrap();
+        let (cmd, extra) = resolve_command(&args(&["cargo-llm", "check", "--release"])).unwrap();
         assert_eq!(cmd, "check");
         assert_eq!(extra, vec!["--release"]);
     }
