@@ -13,19 +13,8 @@ pub fn run(command: &str, args: &[String]) -> ExitCode {
     }
 }
 
-fn which_cargo() -> Option<String> {
-    std::env::var("CARGO").ok().or_else(|| {
-        Command::new("which")
-            .arg("cargo")
-            .output()
-            .ok()
-            .filter(|o| o.status.success())
-            .map(|o| String::from_utf8_lossy(&o.stdout).trim().to_string())
-    })
-}
-
 fn run_fmt(args: &[String]) -> ExitCode {
-    let cargo = match which_cargo() {
+    let cargo = match super::which_cargo() {
         Some(c) => c,
         None => {
             eprintln!("error: cargo not found");
@@ -74,7 +63,7 @@ fn run_fmt(args: &[String]) -> ExitCode {
 }
 
 fn run_test(args: &[String]) -> ExitCode {
-    let cargo = match which_cargo() {
+    let cargo = match super::which_cargo() {
         Some(c) => c,
         None => {
             eprintln!("error: cargo not found");

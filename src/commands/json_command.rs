@@ -26,7 +26,7 @@ fn parse_diagnostic(line: &str) -> Option<String> {
 
 /// Run a cargo command using the JSON message format, printing only diagnostics.
 pub fn run(command: &str, args: &[String]) -> ExitCode {
-    let cargo = match which_cargo() {
+    let cargo = match super::which_cargo() {
         Some(c) => c,
         None => {
             eprintln!("error: cargo not found");
@@ -91,17 +91,6 @@ pub fn run(command: &str, args: &[String]) -> ExitCode {
     }
 
     ExitCode::from(exit_code)
-}
-
-fn which_cargo() -> Option<String> {
-    std::env::var("CARGO").ok().or_else(|| {
-        Command::new("which")
-            .arg("cargo")
-            .output()
-            .ok()
-            .filter(|o| o.status.success())
-            .map(|o| String::from_utf8_lossy(&o.stdout).trim().to_string())
-    })
 }
 
 #[cfg(test)]
