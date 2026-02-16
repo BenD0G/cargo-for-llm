@@ -1,3 +1,4 @@
+mod commands;
 mod filter;
 
 use std::process::ExitCode;
@@ -39,8 +40,11 @@ fn main() -> ExitCode {
         return ExitCode::from(1);
     }
 
-    eprintln!("Would run: cargo {} {:?}", command, args);
-    ExitCode::SUCCESS
+    match command.as_str() {
+        "check" | "build" | "clippy" => commands::json_command::run(&command, &args),
+        "test" | "fmt" => commands::text_command::run(&command, &args),
+        _ => unreachable!(), // Already validated above
+    }
 }
 
 #[cfg(test)]
