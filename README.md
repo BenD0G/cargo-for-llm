@@ -16,7 +16,7 @@ cargo install --path .
 Or from a git URL:
 
 ```bash
-cargo install --git https://github.com/anthropics/cargo-for-llm
+cargo install --git https://github.com/BenD0G/cargo-for-llm
 ```
 
 ## Usage
