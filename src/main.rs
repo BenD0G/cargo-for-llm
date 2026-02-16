@@ -1,3 +1,5 @@
+mod filter;
+
 use std::process::ExitCode;
 
 const SUPPORTED_COMMANDS: &[&str] = &["test", "check", "build", "fmt", "clippy"];
